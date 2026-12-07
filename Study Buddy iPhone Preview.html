@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Study Buddy iPhone preview</title>
+<style>
+:root{--out:#E9E7F4;--ink:#000;--mut:#6C6C70;--bg:#F2F2F7;--card:#fff;--line:#C6C6C8;--blue:#007AFF;--red:#FF3B30;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--out:#0B0B12;--ink:#fff;--mut:#98989F;--bg:#000;--card:#1C1C1E;--line:#38383A;--blue:#0A84FF;--red:#FF453A}}
+:root[data-theme="dark"]{--out:#0B0B12;--ink:#fff;--mut:#98989F;--bg:#000;--card:#1C1C1E;--line:#38383A;--blue:#0A84FF;--red:#FF453A}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--out);color:var(--ink);font-family:-apple-system,"SF Pro Text",system-ui,Arial,sans-serif}
+.wrap{max-width:460px;margin:0 auto;padding:20px 12px 32px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.hint{margin:0;font-size:15px;color:var(--mut)}
+.phone{position:relative;width:100%;max-width:390px;height:780px;background:var(--bg);border:10px solid #111;border-radius:52px;overflow:hidden;text-align:left}
+#scr{height:100%;overflow-y:auto;padding:0 16px 40px}
+.status{display:flex;justify-content:space-between;padding:14px 10px 4px;font-weight:600;font-size:15px}
+h1.lt{margin:6px 0 10px;font-size:34px;letter-spacing:-.5px}
+.cap{margin:18px 14px 6px;font-size:13px;color:var(--mut);text-transform:uppercase}
+.grp{background:var(--card);border-radius:12px;overflow:hidden}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:46px;padding:10px 16px;border-top:1px solid var(--line);font-size:17px}
+.grp>.row:first-child{border-top:0}
+.row.mut,.mut{color:var(--mut)}
+.row.big{font-size:56px;font-weight:700;justify-content:center;font-family:ui-rounded,-apple-system,sans-serif}
+.lnk{border:0;background:none;color:var(--blue);font:inherit;padding:0;cursor:pointer;text-align:left;width:100%;min-height:26px}
+.lnk.red{color:var(--red)}.lnk.dis{color:var(--mut);cursor:default}
+.stp{display:flex;border-radius:8px;overflow:hidden;background:var(--bg)}
+.stp button{width:48px;height:36px;border:0;background:none;color:var(--blue);font-size:22px;cursor:pointer}
+.stp button+button{border-left:1px solid var(--line)}
+input{width:100%;min-height:36px;border:0;background:none;color:var(--ink);font:inherit;outline:none}
+.x{border:0;background:none;color:var(--red);font-size:20px;cursor:pointer;min-width:36px;min-height:36px}
+.hi{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:140px;height:28px;border:0;background:none;cursor:pointer;z-index:5}
+.hi::after{content:"";display:block;margin:12px auto 0;width:130px;height:5px;border-radius:3px;background:var(--ink);opacity:.8}
+.home{height:100%;margin:0 -16px;padding:0 16px;background:linear-gradient(160deg,#5B4BDB,#FF8A5B);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 8px;margin-top:28px;text-align:center;font-size:12px}
+.grid button{border:0;background:none;color:#fff;font:inherit;cursor:pointer;padding:0}
+.ic{position:relative;width:62px;height:62px;border-radius:15px;margin:0 auto 5px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;color:#fff}
+.ic.lk{filter:grayscale(1) brightness(.7)}
+.ic i{position:absolute;right:-5px;top:-5px;width:22px;height:22px;border-radius:50%;background:#fff;color:#000;font-style:normal;font-size:12px;display:flex;align-items:center;justify-content:center}
+.shield{height:100%;margin:0 -16px;padding:0 24px;background:#1b1a2e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px}
+.shield .ic{width:84px;height:84px;font-size:28px;border-radius:20px}
+.shield h2{margin:0;font-size:26px}.shield p{margin:0;color:#c9c6e8;font-size:17px}
+.shield button{margin-top:18px;width:100%;min-height:50px;border:0;border-radius:14px;background:#fff;color:#000;font:600 17px inherit;font-family:inherit;cursor:pointer}
+.open{height:100%;margin:0 -16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center}
+.dlg{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:30px;z-index:9}
+.dlg>div{background:var(--card);border-radius:16px;padding:20px;text-align:center;width:100%}
+.dlg h3{margin:0 0 8px;font-size:17px}.dlg p{margin:0 0 14px;font-size:14px;color:var(--mut)}
+.dlg button{display:block;width:100%;min-height:44px;border:0;border-top:1px solid var(--line);background:none;color:var(--blue);font:inherit;font-size:17px;cursor:pointer}
+.ck{color:var(--blue);font-weight:700}
+.ctl{border:2px solid var(--blue);background:none;color:var(--blue);border-radius:999px;min-height:44px;padding:0 20px;font:600 15px inherit;font-family:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<main class="wrap">
+<p class="hint">Preview of the iPhone app. Start a session, then tap the bar at the bottom of the phone to go to the home screen and try opening a locked app.</p>
+<div class="phone"><div id="scr"></div><button class="hi" data-a="home" aria-label="Go to home screen"></button><div id="dlg"></div></div>
+<button class="ctl" data-a="ff">Preview control: jump timer to 10 seconds</button>
+<p class="hint">The button above is only for this preview. The real app has no such button.</p>
+</main>
+<script>
+(function(){
+var scr=document.getElementById('scr'),dlg=document.getElementById('dlg');
+var APPS=[['Instagram','Social','#E1306C','In'],['TikTok','Social','#111111','Tk'],['Snapchat','Social','#E6A700','Sn'],['YouTube','Google','#FF0000','Yt'],['Chrome','Google','#4285F4','Ch'],['Gmail','Google','#EA4335','Gm'],['Maps','Google','#34A853','Mp']];
+var FIX=[['Phone','#34C759','Ph'],['Messages','#30B050','Ms'],['Camera','#636366','Cm'],['Settings','#636366','St'],['Notes','#E6A700','Nt']];
+var auth=false,mins=25,end=null,view='app',showAuth=false;
+var sel={};APPS.forEach(function(a){sel[a[0]]=1});
+var DAY=864e5;
+function ds(n){return new Date(Date.now()+n*DAY).toISOString().slice(0,10)}
+var tests=[{n:'Biology test',d:ds(4)},{n:'Math exam',d:ds(9)}];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function active(){return end&&Date.now()<end}
+function locked(n){return active()&&sel[n]}
+function clock(){var s=Math.max(0,Math.ceil((end-Date.now())/1000));return ('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2)}
+function until(){return new Date(end).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
+function lbl(d){var n=Math.round((new Date(d+'T00:00:00')-new Date(new Date().toDateString()))/DAY);return n<0?'passed':n===0?'today':n===1?'tomorrow':'in '+n+' days'}
+function status(){return '<div class="status"><span>9:41</span><span>5G ▮▮▮</span></div>'}
+function find(n){return APPS.filter(function(a){return a[0]===n})[0]}
+function main(){
+  var h=status()+'<h1 class="lt">Study Buddy</h1>';
+  if(!auth)h+='<div class="grp"><div class="row"><span>Allow Study Buddy to use Screen Time so it can lock apps during study sessions.</span></div><div class="row"><button class="lnk" data-a="allow">Allow app lock</button></div></div>';
+  h+='<div class="cap">Study session</div><div class="grp">';
+  if(active()){
+    h+='<div class="row big" id="clk">'+clock()+'</div><div class="row mut"><span>The apps you picked are locked.</span></div><div class="row"><button class="lnk red" data-a="end">End early</button></div>';
+  } else {
+    var c=Object.keys(sel).filter(function(k){return sel[k]}).length;
+    h+='<div class="row"><button class="lnk" data-a="pick">Choose apps to lock</button><span class="mut">'+c+'</span></div>';
+    h+='<div class="row"><span>'+mins+' min</span><span class="stp"><button data-a="dec" aria-label="Less time">−</button><button data-a="inc" aria-label="More time">+</button></span></div>';
+    h+='<div class="row"><button class="lnk'+(auth?'':' dis')+'" data-a="start">Start session</button></div>';
+  }
+  h+='</div><div class="cap">Test calendar</div><div class="grp">';
+  if(!tests.length)h+='<div class="row mut">No tests yet.</div>';
+  tests.map(function(t,i){return {t:t,i:i}}).sort(function(a,b){return a.t.d<b.t.d?-1:1}).forEach(function(o){
+    h+='<div class="row"><span>'+esc(o.t.n)+'</span><span class="mut">'+lbl(o.t.d)+' <button class="x" data-a="del" data-i="'+o.i+'" aria-label="Delete '+esc(o.t.n)+'">×</button></span></div>'});
+  h+='<div class="row"><input id="tn" placeholder="Test name" aria-label="Test name"></div><div class="row"><span>Date</span><input id="td" type="date" value="'+ds(7)+'" style="width:auto" aria-label="Test date"></div><div class="row"><button class="lnk" data-a="add">Add test</button></div></div>';
+  return h;
+}
+function pick(){
+  var h=status()+'<h1 class="lt">Choose apps</h1><div class="grp"><div class="row"><button class="lnk" data-a="cat" style="color:var(--ink)">Social category</button><span class="ck">'+(sel.Instagram&&sel.TikTok&&sel.Snapchat?'✓':'')+'</span></div></div><div class="cap">Apps</div><div class="grp">';
+  APPS.forEach(function(a){h+='<div class="row"><button class="lnk" data-a="tog" data-k="'+a[0]+'" style="color:var(--ink)">'+a[0]+'</button><span class="ck">'+(sel[a[0]]?'✓':'')+'</span></div>'});
+  return h+'</div><p class="mut" style="margin:14px 6px;font-size:13px">Anything you don’t pick, including built-in apps, stays open.</p><div class="grp"><div class="row"><button class="lnk" data-a="done" style="font-weight:600">Done</button></div></div>';
+}
+function icon(n,bg,t,lk){
+  var tc=(bg==='#E6A700')?'#000':'#fff';
+  return '<span class="ic'+(lk?' lk':'')+'" style="background:'+bg+';color:'+tc+'">'+t+(lk?'<i>🔒</i>':'')+'</span>'}
+function home(){
+  var h='<div class="home">'+status()+'<div class="grid">';
+  h+='<button data-a="app"><span class="ic" style="background:#5B4BDB">SB</span>Study Buddy</button>';
+  FIX.forEach(function(f){h+='<button data-a="open" data-k="'+f[0]+'">'+icon(f[0],f[1],f[2],false)+f[0]+'</button>'});
+  APPS.forEach(function(a){var l=locked(a[0]);h+='<button data-a="open" data-k="'+a[0]+'">'+icon(a[0],a[2],a[3],l)+a[0]+'</button>'});
+  return h+'</div></div>';
+}
+function render(){
+  var h;
+  if(view==='app')h=main();else if(view==='pick')h=pick();else if(view==='home')h=home();
+  else if(view.indexOf('shield:')===0){var n=view.slice(7),a=find(n);h='<div class="shield">'+icon(n,a[2],a[3],false)+'<h2>'+n+' is locked</h2><p>Study session until '+until()+'. Back to studying!</p><button data-a="home">Close</button></div>'}
+  else{var n2=view.slice(5);h='<div class="open"><b style="font-size:24px">'+n2+'</b><span class="mut">Opens normally</span></div>'}
+  scr.innerHTML=h;
+  dlg.innerHTML=showAuth?'<div class="dlg"><div><h3>“Study Buddy” Would Like to Access Screen Time</h3><p>This lets Study Buddy lock the apps you choose during study sessions.</p><button data-a="yes">Continue</button><button data-a="no" style="color:var(--blue)">Don’t Allow</button></div></div>':'';
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-a]');if(!t)return;var a=t.dataset.a,k=t.dataset.k;
+  if(a==='allow')showAuth=true;
+  else if(a==='yes'){auth=true;showAuth=false}
+  else if(a==='no')showAuth=false;
+  else if(a==='pick')view='pick';
+  else if(a==='done'||a==='app')view='app';
+  else if(a==='cat'){var on=!(sel.Instagram&&sel.TikTok&&sel.Snapchat);['Instagram','TikTok','Snapchat'].forEach(function(n){sel[n]=on?1:0})}
+  else if(a==='tog')sel[k]=sel[k]?0:1;
+  else if(a==='dec')mins=Math.max(15,mins-5);
+  else if(a==='inc')mins=Math.min(180,mins+5);
+  else if(a==='start'){if(!auth)return;end=Date.now()+mins*60000}
+  else if(a==='end')end=null;
+  else if(a==='ff'){if(active())end=Date.now()+10000;else return}
+  else if(a==='del')tests.splice(+t.dataset.i,1);
+  else if(a==='add'){var n=document.getElementById('tn').value.trim(),d=document.getElementById('td').value;if(n&&d)tests.push({n:n,d:d});else return}
+  else if(a==='home'){if(view!=='home'&&view.indexOf('shield:')!==0&&view.indexOf('open:')!==0&&view!=='app'&&view!=='pick'){return}view='home'}
+  else if(a==='open')view=locked(k)?'shield:'+k:'open:'+k;
+  render();
+});
+setInterval(function(){
+  if(end&&Date.now()>=end){end=null;if(view.indexOf('shield:')===0)view='home';render();return}
+  var c=document.getElementById('clk');if(c)c.textContent=clock();
+},1000);
+render();
+})();
+</script>
+</body>
+</html>
